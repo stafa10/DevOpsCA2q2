@@ -1,0 +1,588 @@
+    1  echo "second test by stafa79" >> collab.txt
+    2  git commit -am "collab push 2 by stafa79"
+    3  git push
+    4  gh auth switch --user stafa10
+    5  cd ~/lab6-scripts
+    6  cat > q4.sh << 'EOF'
+    7  #!/bin/bash
+    8  # remove collaborator stafa79 from lab6
+    9  gh api -X DELETE repos/stafa10/lab6/collaborators/stafa79
+   10  # show collaborators now - stafa79 should be gone
+   11  echo "Collaborators:"
+   12  gh api repos/stafa10/lab6/collaborators --jq '.[].login'
+   13  EOF
+   14  cat q4.sh
+   15  bash q4.sh
+   16  gh auth switch --user stafa79
+   17  cd ~/collab-lab6
+   18  echo "try after removal" >> collab.txt
+   19  git commit -am "stafa79 try push after removal"
+   20  git push
+   21  gh auth switch --user stafa10
+   22  cd ~/lab6-scripts
+   23  cat > q5.sh << 'EOF'
+   24  #!/bin/bash
+   25  # create issue in lab6
+   26  gh issue create --repo stafa10/lab6 \
+   27    --title "create helloworld echo file" \
+   28    --body "echo hello Pearse from lab6" \
+   29    --assignee @me \
+   30    --label enhancement
+   31  # show the issue list
+   32  gh issue list --repo stafa10/lab6
+   33  EOF
+   34  gh auth switch --user stafa10
+   35  cd ~/lab6-scripts
+   36  ls
+   37  gh issue list --repo stafa10/lab6
+   38  clear
+   39  cat q5.sh
+   40  bash q5.sh
+   41  cd ~
+   42  git clone https://github.com/stafa10/lab6.git
+   43  cd lab6
+   44  git checkout -b Q12345
+   45  cp ~/lab6-scripts/q*.sh .
+   46  ls
+   47  git add q1.sh q2.sh q3.sh q4.sh q5.sh
+   48  git commit -m "Add q1-q5 scripts"
+   49  git push -u origin Q12345
+   50  printf "protocol=https\nhost=github.com\n\n" | git credential reject
+   51  gh auth setup-git
+   52  git push -u origin Q12345
+   53  cd ~/lab6-scripts
+   54  cat > q7.sh << 'EOF'
+   55  #!/bin/bash
+   56  # create pull request to merge Q12345 into main
+   57  gh pr create --repo stafa10/lab6 \
+   58    --base main \
+   59    --head Q12345 \
+   60    --title "Merge Q12345 into main - lab6 scripts q1 to q5" \
+   61    --body "This PR adds my gh cli script answers for q1, q2, q3, q4 and q5."
+   62  # show the pull request list
+   63  gh pr list --repo stafa10/lab6
+   64  EOF
+   65  clear
+   66  cat q7.sh
+   67  bash q7.sh
+   68  cat > q8.sh << 'EOF'
+   69  #!/bin/bash
+   70  # merge pull request Q12345 into main (keep the branch)
+   71  gh pr merge Q12345 --repo stafa10/lab6 --merge
+   72  # show the PR is now merged
+   73  gh pr view Q12345 --repo stafa10/lab6 --json number,title,state
+   74  EOF
+   75  clear
+   76  cat q8.sh
+   77  bash q8.sh
+   78  cd ~/lab6
+   79  git checkout main
+   80  git pull
+   81  cp ~/lab6-scripts/q7.sh ~/lab6-scripts/q8.sh .
+   82  git add q7.sh q8.sh
+   83  git commit -m "Add q7 and q8 scripts directly to main"
+   84  git push origin main
+   85  clear
+   86  ssh -T git@github.com
+   87  git clone git@github.com:stafa79/practice-devopsWeek1.git collab3b
+   88  cd collab3b
+   89  git checkout -b CR103
+   90  echo 'echo CR103 pushed by stafa10' > cr103.sh
+   91  cat cr103.sh
+   92  git add cr103.sh
+   93  git commit -m "CR103 pushed by stafa10"
+   94  git push -u origin CR103
+   95  cd ~/collab3b
+   96  git push -u origin CR103
+   97  git checkout main
+   98  echo 'echo CR104 pushed by stafa10' >> hellow.sh
+   99  cat hellow.sh
+  100  git add hellow.sh
+  101  git commit -m "CR104 pushed by stafa10"
+  102  git push
+  103  ls~
+  104  ls ~
+  105  gh auth status
+  106  gh auth setup-git
+  107  cd ~
+  108  git clone https://github.com/stafa79/practice2-lab6.git
+  109  cd practice2-lab6
+  110  cd ~/practice2-lab6
+  111  pwd
+  112  cd ~/practice2-lab6
+  113  echo "hello from stafa10" > collab.txt
+  114  git add .
+  115  git commit -m "collab push test"
+  116  git branch -M main
+  117  git push -u origin main
+  118  cd ~/practice/lab6
+  119  echo 'gh api -X DELETE repos/stafa79/practice2-lab6/collaborators/stafa10' > q4.sh
+  120  cat q4.sh
+  121  bash q4.sh
+  122  cd ~/practice2-lab6
+  123  echo "second try" >> collab.txt
+  124  git commit -am "push after removed"
+  125  git push
+  126  gh auth status
+  127  git config --global user.name
+  128  git config --global user.email
+  129  gh auth refresh -s project
+  130  mkdir ~/ca
+  131  cd ~/ca
+  132  pwd
+  133  clear
+  134  cd ~
+  135  git clone https://github.com/pearse1104/CA1-MONDAY.git
+  136  cd CA1-MONDAY
+  137  ls
+  138  bash runme.sh
+  139  ls
+  140  cat me.txt
+  141  gh repo create practice-devopsCA1 --public
+  142  git remote set-url origin https://github.com/stafa79/practice-devopsCA1.git
+  143  git add .
+  144  git commit -m "add me.txt"
+  145  git branch -M main
+  146  git push -u origin main
+  147  gh repo view stafa79/practice-devopsCA1 --json visibility
+  148  cat me.txt
+  149  bash runme.txt
+  150  cat me.txt
+  151  git remote set-url origin https://github.com/stafa10/practice-devopsCA1.git
+  152  git add .
+  153  git commit -m "add me.txt"
+  154  git push -u origin main
+  155  gh repo view stafa10/practice-devopsCA1 --json visibility
+  156  gh auth switch --user stafa79
+  157  gh repo create practice-collab --public --add-readme
+  158  gh api -X PUT repos/stafa79/practice-collab/collaborators/stafa10 -f 
+  159  permission=push
+  160  gh auth switch --user stafa10
+  161  gh auth setup-git
+  162  gh auth switch --user stafa79
+  163  gh api -X PUT repos/stafa79/practice-collab/collaborators/stafa10 -f permission=push
+  164  gh auth switch --user stafa10
+  165  gh auth setup-git
+  166  gh issue create --repo stafa79/practice-collab --title "add feature" --body "new feature request" --label enhancement --assignee @me
+  167  gh issue create --repo stafa79/practice-collab --title "fix defect" --body "something is broken" --label myDefect --assignee stafa79
+  168  gh issue list --repo stafa79/practice-collab
+  169  gh project create --owner stafa10 --title "myCA1proj"
+  170  gh project list --owner stafa10
+  171  gh project item-add NUMBER --owner stafa10 --url https://github.com/stafa79/practice-collab/issues/1
+  172  gh project item-add NUMBER --owner stafa10 --url https://github.com/stafa79/practice-collab/issues/2
+  173  gh project item-add 3 --owner stafa10 --url https://github.com/stafa79/practice-collab/issues/1
+  174  gh project item-add 3 --owner stafa10 --url https://github.com/stafa79/practice-collab/issues/2
+  175  cd ~
+  176  git clone https://github.com/stafa79/practice-collab.git
+  177  cd practice-collab
+  178  ls
+  179  cd ~
+  180  git clone https://github.com/stafa79/practice-collab.git
+  181  cd practice-collab
+  182  ls
+  183  cd ~
+  184  git clone https://github.com/pearse1104/X00228076.git
+  185  cd X00228076
+  186  ls
+  187  cd ~
+  188  git clone https://github.com/pearse1104/X00228076.git
+  189  cd X00228076
+  190  ls
+  191  cp ~/CA1-MONDAY/runme.txt .
+  192  bash runme.txt
+  193  ls
+  194  git add .
+  195  git commit -m "add runme and me.txt"
+  196  git push
+  197  git checkout -b ca1branch
+  198  echo "Moustafa Almohamed" >> me.txt
+  199  cat me.txt
+  200  git checkout main
+  201  git merge ca1branch
+  202  git push origin main
+  203  gh issue create --repo pearse1104/X00228076 --title "add feature" --body "new feature request" --label enhancement --assignee @me
+  204  gh issue list --repo pearse1104/X00228076
+  205  gh issue create --repo pearse1104/X00228076 --title "fix defect" --body "something is broken" --label myDefect --assignee pearse1104
+  206  git checkout ca1branch
+  207  git commit -am "ca1ver2"
+  208  git push -u origin ca1branch
+  209  git checkout main
+  210  git merge ca1branch
+  211  git push origin main
+  212  gh issue list --repo pearse1104/X00228076
+  213  git log --oneline --all
+  214  git branch -a
+  215  gh repo rename devopsCA1 --repo stafa10/practice-devopsCA1
+  216  gh issue list --repo pearse1104/X00228076
+  217  git branch -a
+  218  git log --oneline --all
+  219  cat me.txt
+  220  gh project delete 3 --owner stafa10
+  221  gh project create --owner stafa10 --title "myCA1proj"
+  222  gh project list --owner stafa10
+  223  gh project item-add NUMBER --owner stafa10 --url https://github.com/pearse1104/X00228076/issues/1
+  224  gh project item-add NUMBER --owner stafa10 --url https://github.com/pearse1104/X00228076/issues/2
+  225  gh project edit NUMBER --owner stafa10 --visibility PUBLIC
+  226  cd ~/X00228076
+  227  history > history.txt
+  228  git add history.txt
+  229  git commit -m "add history"
+  230  git push
+  231  gh project list --owner stafa10
+  232  gh project item-add 4 --owner stafa10 --url https://github.com/pearse1104/X00228076/issues/1
+  233  gh project item-add 4 --owner stafa10 --url https://github.com/pearse1104/X00228076/issues/2
+  234  gh project edit 4 --owner stafa10 --visibility PUBLIC
+  235  cd ~/X00228076
+  236  history > history.txt
+  237  git add history.txt
+  238  git commit -m "update history"
+  239  git push
+  240  cd ~/X00228076
+  241  git pull
+  242  ls
+  243  cat me.txt
+  244  git branch -a
+  245  gh issue list --repo pearse1104/X00228076
+  246  gh repo view stafa10/devopsCA1 --json visibility
+  247  gh auth status
+  248  ssh -T git@github.com
+  249  cd ~/X00228076
+  250  git status
+  251  git log --oneline -3 origin/main
+  252  cd ~/X00228076
+  253  git log --format="%h  %ad  %s" --date=local
+  254  cd ~/X00228076
+  255  git log --format="%h  %ad  %s" --date=local
+  256  git reflog show origin/main --date=local
+  257  cd ~
+  258  gh repo create lab9 --public --clone
+  259  cd lab9
+  260  gh repo view stafa10/lab9 --json visibility
+  261  gh label create EPIC --color 5319E7
+  262  gh label list
+  263  CLEAR
+  264  clear
+  265  gh issue create --title "do lab9" --body "epic for all lab9 work" --label EPIC
+  266  gh issue create --title "create validate-data script" --body "script checks name <= 15 chars and mobile <= 10 chars, echo PASS or FAIL" --label enhancement --assignee @me
+  267  clear
+  268  nano validate-data.sh
+  269  cat validate-data.sh
+  270  bash validate-data.sh "pearse mccarthy" "0831122334"
+  271  bash validate-data.sh "pearse mccarthy" "08311223344"
+  272  bash validate-data.sh "pearseT mccarthy" "0831122334"
+  273  clear
+  274  gh issue create --title "create yaml test script" --body "github action basictests.yml runs the 3 tests on push" --label enhancement --assignee @me
+  275  mkdir -p .github/workflows
+  276  nano .github/workflows/basictests.yml
+  277  cat .github/workflows/basictests.yml
+  278  git add .
+  279  git commit -m "add validate-data script and yaml test, fixes #2, fixes #3"
+  280  git branch -M main
+  281  git push -u origin main
+  282  gh issue list --state all
+  283  gh issue create --title "create lab9 project view" --body "project lab9 with one table view: Label, Title, Assignee" --label enhancement --assignee @me
+  284  clear
+  285  gh project create --owner stafa10 --title "lab9"
+  286  gh project list --owner stafa10
+  287  gh project link NUMBER --owner stafa10 --repo stafa10/lab9
+  288  gh project item-add NUMBER --owner stafa10 --url https://github.com/stafa10/lab9/issues/1
+  289  gh project item-add NUMBER --owner stafa10 --url https://github.com/stafa10/lab9/issues/2
+  290  gh project item-add NUMBER --owner stafa10 --url https://github.com/stafa10/lab9/issues/3
+  291  gh project item-add NUMBER --owner stafa10 --url https://github.com/stafa10/lab9/issues/4
+  292  gh project list --owner stafa10
+  293  gh project link 5 --owner stafa10 --repo stafa10/lab9
+  294  gh project item-add 5 --owner stafa10 --url https://github.com/stafa10/lab9/issues/1
+  295  gh project item-add 5 --owner stafa10 --url https://github.com/stafa10/lab9/issues/2
+  296  gh project item-add 5 --owner stafa10 --url https://github.com/stafa10/lab9/issues/3
+  297  gh project item-add 5 --owner stafa10 --url https://github.com/stafa10/lab9/issues/4
+  298  clear
+  299  gh project edit 5 --owner stafa10 --visibility PUBLIC
+  300  gh issue close 4
+  301  gh issue create --title "create test branch" --body "test branch with name max length 20, fix action to run on main and test" --label enhancement --assignee @me
+  302  git checkout -b test
+  303  nano validate-data.sh
+  304  cat validate-data.sh
+  305  git commit -am "change max name length to 20"
+  306  git push -u origin test
+  307  nano .github/workflows/basictests.yml
+  308  cat .github/workflows/basictests.yml
+  309  git commit -am "run action on main and test branches"
+  310  git push
+  311  history > history.txt
+  312  grep -n "gh repo create lab9" history.txt
+  313  clear
+  314  tail -n +492 history.txt > lab9hist.txt
+  315  mv lab9hist.txt history.txt
+  316  cat history.txt
+  317  git add history.txt
+  318  git commit -m "add lab9 history"
+  319  git push
+  320  clear
+  321  git checkout main
+  322  git merge test
+  323  git push origin main
+  324  gh issue close 5
+  325  gh issue close 1
+  326  gh issue list --state all
+  327  docker run --name redis-tutorial -p 6379:6379 -d redis:latest
+  328  docker exec -it redis-tutorial redis-cli
+  329  docker stop redis-tutorial
+  330  docker rm redis-tutorial
+  331  cd ~
+  332  gh repo create lab11 --public --clone
+  333  cd lab11
+  334  gh api -X POST repos/stafa10/lab11/pages -f build_type=workflow
+  335  nano index.html
+  336  cat index.html
+  337  mkdir -p .github/workflows
+  338  nano .github/workflows/cicd.yml
+  339  cat .github/workflows/cicd.yml
+  340  git add .
+  341  git commit -m "cicd v1"
+  342  git branch -M main
+  343  git push -u origin main
+  344  gh run watch
+  345  gh run list
+  346  gh run view 45270796770 --log-failed
+  347  gh run rerun 45270796770
+  348  gh run watch
+  349  gh run list
+  350  nano index.html
+  351  cat index.html
+  352  git commit -am "cicd v2"
+  353  git push
+  354  gh run list
+  355  nano index.html
+  356  git commit -am "cicd-v3"
+  357  git push
+  358  gh run list
+  359  nano .github/workflows/bash-ci.yml
+  360  nano .github/workflows/cicd.yml
+  361  cat .github/workflows/bash-ci.yml
+  362  head -5 .github/workflows/cicd.yml
+  363  cat .github/workflows/bash-ci.yml
+  364  head -5 .github/workflows/cicd.yml
+  365  sed -i 's/patsh/paths/' .github/workflows/cicd.yml
+  366  head -5 .github/workflows/cicd.yml
+  367  git add .
+  368  git commit -m "add bash-ci and limit cicd to html"
+  369  git push
+  370  gh run list
+  371  gh workflow list
+  372  nano hello.sh
+  373  git add hello.sh
+  374  git commit -m "bash file v1"
+  375  git push
+  376  gh run list
+  377  gh run view ID --log-failed
+  378  gh run view --log-failed
+  379  nano hello.sh
+  380  git commit -am "bash file v2"
+  381  git push
+  382  gh run list
+  383  nano index.html
+  384  git commit -am "change hello message"
+  385  git push
+  386  gh run list
+  387  gh run view --log-failed
+  388  sed -i 's/upload-pages-artifact@v3/upload-pages-artifact@v4/' .github/workflows/cicd.yml
+  389  grep upload-pages .github/workflows/cicd.yml
+  390  git commit -am "update pages upload to v4"
+  391  git push
+  392  gh run rerun
+  393  gh run list
+  394  nano index.html
+  395  cat index.html
+  396  git commit -am "change hello message v2"
+  397  git push
+  398  gh run list
+  399  ID=$(gh run list -L 1 --json databaseId -q '.[0].databaseId')
+  400  gh run view $ID --log | grep -iE "artifact|upload|error" | head -40
+  401  gh run view $ID --log | grep -iE "artifact|error|warn" | tail -25
+  402  > .github/workflows/cicd.yml
+  403  nano .github/workflows/cicd.yml
+  404  git commit -am "split upload and deploy jobs"
+  405  git push
+  406  sed -i 's/Moustafa Almohamed</Moustafa Almohamed!</' index.html
+  407  git commit -am "change hello message v3"
+  408  git push
+  409  gh run list
+  410  sed -i 's/need name as param/please give a name as param/' hello.sh
+  411  sed -i 's/Almohamed!</Almohamed - edit both test</' index.html
+  412  cat hello.sh index.html
+  413  git commit -am "edit both test"
+  414  git push
+  415  gh run list
+  416  x00228076@cloudshell:~/lab11$ 
+  417  gh run view --log-failed
+  418  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+  419  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  420  ```[cite: 4]
+  421  *Verification:* The terminal prints the JSON fields for `The Tallaght Grand` without a key-not-found error. (No screenshot needed unless you see an error or want to save the output for your lab.)
+  422  Say **done** or share a screenshot when ready for Step 4!
+  423  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  424  ```[cite: 4]
+  425  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  426  ```[cite: 4]
+  427  *Verification:* You see `"rating": 4.9` and `"Gym"` inside `amenities` (good screenshot to grab for Exercise 2).
+  428  Say **done** or share a screenshot when ready for Exercise 2B!
+  429  docker exec -i cb-lab cbc create hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  430  ```[cite: 5]
+  431  *Verification:* Cloud Shell returns a success message for `hotel_dublin_02` (no key-exists error). (No screenshot needed unless you hit an error.)
+  432  Say **done** or share a screenshot when ready for the next step!
+  433  docker exec -i cb-lab cbc create hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  434  ```[cite: 5]
+  435  *Verification:* Cloud Shell prints a success line (`hotel_dublin_02` created/stored with no error). (No screenshot needed unless you hit an error.)
+  436  Say **done** or share a screenshot when ready for Step 2!
+  437  docker exec -it cb-lab cbc cat hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  438  docker exec -it cb-lab cbc cat hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  439  docker exec -i cb-lab cbc upsert hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":20,"amenities":["WiFi","Gym","Spa"]}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  440  docker exec -i cb-lab cbc upsert hotel_dublin_02 -V - -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel << 'EOF'
+  441  {"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":20,"amenities":["WiFi","Gym","Spa"]}
+  442  EOF
+  443  echo '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":20,"amenities":["WiFi","Gym","Spa"]}' | docker exec -i cb-lab cbc cp hotel_dublin_02 -V - -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  444  docker exec -it cb-lab cbc cat hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  445  docker exec -i cb-lab cbc create promo_dublin_flash -V '{"discount":"20%","valid_city":"Dublin"}' --expiry 60 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  446  docker exec -it cb-lab cbc cat promo_dublin_flash -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  447  docker exec -i cb-lab cbc create promo_dublin_flash -V '{"discount":"20%","valid_city":"Dublin"}' --expiry 60 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  448  docker exec -it cb-lab cbc cat promo_dublin_flash -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  449  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  450  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password
+  451  Here's what the lab sheet asks for, and what your report has:
+  452  Exercise	In your report?
+  453  Ex 1: Explore the hierarchy	✅ Yes, I just added it
+  454  Ex 2: Add hotel_tallaght_01 in the UI, read it with cbc cat, change the rating to 4.9	❌ Missing
+  455  Ex 2B: cbc create and cbc upsert for hotel_dublin_02	❌ Missing
+  456  Ex 2C: TTL document (expires after 60s) and cbc rm	❌ Missing
+  457  Ex 3: London, Dublin WiFi and count by country	✅ Yes
+  458  Ex 3B: INS
+  459  docker start cb-lab
+  460  docker exec -i cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  461  docker exec -i cb-lab cbc create hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  462  docker exec -i cb-lab cbc upsert hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.4,"rooms_available":12}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  463  docker exec -i cb-lab cbc create promo_dublin_flash -V '{"discount":"20%","valid_city":"Dublin"}' --expiry 60 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  464  docker exec -i cb-lab cbc cat promo_dublin_flash -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  465  docker exec -i cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  466  clear
+  467  docker exec -i cb-lab cbc create hotel_dublin_02 -M upsert -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.4,"rooms_available":12}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  468  clear
+  469  docker exec -i cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  470  clear
+  471  docker rm -f cb-lab
+  472  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+  473  docker exec -i cb-lab cbc create hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View Inn"}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  474  docker rm -f cb-lab
+  475  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+  476  docker exec -i cb-lab cbc create hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View Inn"}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  477  clear
+  478  docker exec -i cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel 2>&1 | head -5
+  479  clear
+  480  docker exec -i cb-lab cbq -u Administrator -p password -s "DELETE FROM \`travel-sample\`.inventory.hotel USE KEYS 'hotel_dublin_02' RETURNING META().id;"
+  481  gh auth status
+  482  gh api repos/pearse1104/X00228076 --jq .name
+  483  gh api user/repository_invitations --jq '.[].repository.full_name'
+  484  gh auth status
+  485  git config --global user.name
+  486  git config --global user.email
+  487  gh auth setup-git
+  488  mkdir -p ~/ca2 ; cd ~/ca2 ; pwd
+  489  gh auth status
+  490  git config --global user.name "Moustafa Almohamed"
+  491  git config --global user.email "X00228076@mytudublin.ie"
+  492  git config --global init.defaultBranch main
+  493  mkdir -p ~/ca2 && cd ~/ca2
+  494  cd ~/ca2
+  495  git config --global pull.rebase false
+  496  git config --global core.editor nano
+  497  gh config set git_protocol https
+  498  ls
+  499  cd ~/ca2
+  500  git clone https://github.com/pearse1104/DevOpsCA2q1.git
+  501  cd DevOpsCA2q1
+  502  ls -la
+  503  git branch
+  504  cat cicd.yml
+  505  gh repo create DevOpsCA2q1 --public
+  506  git remote set-url origin https://github.com/stafa10/DevOpsCA2q1.git
+  507  git branch -M main
+  508  git push -u origin main
+  509  gh api -X POST repos/stafa10/DevOpsCA2q1/pages -f build_type=workflow
+  510  head -15 cicd.yml
+  511  cat index.html
+  512  mkdir -p .github/workflows
+  513  git mv cicd.yml .github/workflows/cicd.yml
+  514  > .github/workflows/cicd.yml
+  515  nano .github/workflows/cicd.yml
+  516  cat .github/workflows/cicd.yml
+  517  git add -A
+  518  git commit -m "Move cicd.yml to .github/workflows and fix errors"
+  519  git push
+  520  echo "" >> index.html
+  521  git add index.html
+  522  git commit -m "Add blank line to index.html to trigger CICD"
+  523  git push
+  524  sleep 15
+  525  gh run list
+  526  gh run watch
+  527  whoami > Me.txt
+  528  history > History.txt
+  529  git add Me.txt History.txt
+  530  git commit -m "Add Me.txt and History.txt"
+  531  git push
+  532  git status
+  533  cd ~/ca2
+  534  git clone https://github.com/pearse1104/DevOpsCA2q2.git
+  535  cd DevOpsCA2q2
+  536  ls -la
+  537  git branch
+  538  cat hello.sh
+  539  cat bash-ci.yml
+  540  gh repo create DevOpsCA2q2 --public
+  541  git remote set-url origin https://github.com/stafa10/DevOpsCA2q2.git
+  542  git branch -M main
+  543  git push -u origin main
+  544  mkdir -p .github/workflows
+  545  git mv bash-ci.yml .github/workflows/bash-ci.yml
+  546  > .github/workflows/bash-ci.yml
+  547  nano .github/workflows/bash-ci.yml
+  548  cat .github/workflows/bash-ci.yml
+  549  git add -A
+  550  git commit -m "Move bash-ci.yml to .github/workflows and add trigger on hello.sh"
+  551  git push
+  552  echo "" >> index.html
+  553  git add index.html
+  554  git commit -m "Edit index.html - CI should not run"
+  555  git push
+  556  sleep 10
+  557  gh run list
+  558  echo "" >> hello.sh
+  559  git add hello.sh
+  560  git commit -m "Edit hello.sh - CI runs (fails on syntax error)"
+  561  git push
+  562  sed -i '1i #!/bin/bash' hello.sh
+  563  cat hello.sh
+  564  git add hello.sh
+  565  git commit -m "Fix syntax error in hello.sh - add shebang"
+  566  git push
+  567  sleep 40
+  568  gh run list
+  569  sed -i 's/branches: \[ main \]/branches: [ BASH-CI ]/' .github/workflows/bash-ci.yml
+  570  grep branches .github/workflows/bash-ci.yml
+  571  git add -A
+  572  git commit -m "CI only runs on push to BASH-CI branch"
+  573  git push
+  574  git checkout -b BASH-CI
+  575  echo 'echo "testing BASH-CI branch"' >> hello.sh
+  576  git add hello.sh
+  577  git commit -m "Edit hello.sh on BASH-CI branch - CI should run"
+  578  git push -u origin BASH-CI
+  579  sleep 30
+  580  gh run list
+  581  gh pr create --base main --head BASH-CI --title "Merge BASH-CI into main" --body "Merge BASH-CI branch into main"
+  582  gh pr merge BASH-CI --merge
+  583  git checkout main
+  584  git pull
+  585  sleep 15
+  586  gh run list
+  587  whoami > Me.txt
+  588  history > History.txt
