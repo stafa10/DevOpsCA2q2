@@ -1,4 +1,10 @@
+name: Bash CI
 
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'hello.sh'
 
 jobs:
   ci-bash:
@@ -12,7 +18,6 @@ jobs:
           # Find all .sh files in the repo and check each one
           find . -name "*.sh" -type f | while read -r script; do
             echo "Checking $script..."
-            bash -n "$script"      # Built-in Bash syntax check
+            bash -n "$script"      # Built-in bash syntax check
             shellcheck "$script"   # Static analysis for common Bash bugs
           done
-
